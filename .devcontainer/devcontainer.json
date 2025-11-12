@@ -1,0 +1,23 @@
+{
+    "name": "go-error-handling-playground",
+    "build": {
+        "context": ".",
+        "dockerfile": "Dockerfile",
+        "target": "vscode"
+    },
+    "workspaceFolder": "/workspace",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "golang.Go",
+                "GitHub.copilot"
+            ]
+        }
+    },
+    "mounts": [
+        "source=${localWorkspaceFolder}/,target=/workspace,type=bind",
+        "source=${env:HOME}/.claude,target=/root/.claude,type=bind"
+    ],
+    "remoteUser": "root",
+    "forwardPorts": [8080]
+}
