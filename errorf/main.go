@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"log/slog"
 	"os"
@@ -16,6 +17,12 @@ func main() {
 	err := doSomething()
 	if err != nil {
 		logger.Error("operation failed", "error", err)
+	}
+	logger.Error("unwrapped error example", "error", fmt.Errorf("an error occurred: %w", err))
+
+	var unwrapped *customError
+	if ok := errors.As(err, &unwrapped); ok {
+		logger.Error("extracted unwrapped error", "error", unwrapped)
 	}
 }
 
@@ -33,8 +40,13 @@ func doSubTask() error {
 
 type customError struct {
 	msg string
+	err error
 }
 
 func (e *customError) Error() string {
 	return e.msg
+}
+
+func (e *customError) Unwrap() error {
+	return e.err
 }
